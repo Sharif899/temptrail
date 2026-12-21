@@ -96,3 +96,10 @@ GitHub: https://github.com/Sharif899
 Portfolio: https://0xninofi.vercel.app
 
 MIT licensed. Contributions welcome. See CONTRIBUTING.md.
+
+## Star And Contribute
+
+TempTrail turns temperature logger files into cold chain evidence for clinics, pharmacies, food and medicine routes. If it helps your quality work, star the repo so other operators can find it.
+
+New contributors can start with a scoped issue labelled `good first issue`. Comment on the issue first so work is not duplicated.
+
