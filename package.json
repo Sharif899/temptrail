@@ -1,0 +1,13 @@
+{
+  "name": "temptrail",
+  "version": "1.0.0",
+  "description": "Prove the cold chain held with browser local temperature evidence.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test tests/engine.test.js"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

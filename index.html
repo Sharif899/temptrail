@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TempTrail. Prove the cold chain held.</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Free open source cold chain evidence. Analyse temperature logger files in your browser and export a quality report.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="hero">
+  <div class="heroText">
+    <p class="eyebrow">Free open source cold chain evidence</p>
+    <h1>TempTrail</h1>
+    <p class="lead">Prove the cold chain held. Turn a temperature logger file into excursion evidence a quality owner can act on.</p>
+    <div class="heroActions">
+      <a class="button primary" href="#workbench">Analyse a logger file</a>
+      <a class="button" href="https://github.com/Sharif899/temptrail">View source</a>
+    </div>
+    <ul class="trust">
+      <li>Runs in your browser</li>
+      <li>No account</li>
+      <li>No file upload to a server</li>
+      <li>Deterministic engine</li>
+    </ul>
+  </div>
+  <img class="cover" src="media/cover.webp" alt="Premium 3D TempTrail cover with vaccine fridge, cold box, route and shield">
+</header>
+
+<main>
+<section class="cards" aria-label="Who TempTrail helps">
+  <article><h2>Clinics and pharmacies</h2><p>See heat excursions, freeze risk and recording gaps before stock decisions.</p></article>
+  <article><h2>Food and medicine routes</h2><p>Measure time out of range and excursion load across a shipment window.</p></article>
+  <article><h2>Quality teams</h2><p>Export Markdown or JSON evidence with a SHA 256 fingerprint.</p></article>
+</section>
+
+<section id="workbench" class="workbench">
+  <div class="panel inputPanel">
+    <h2>Logger evidence workbench</h2>
+    <p>Paste CSV readings or choose a logger file. Columns for time and temperature are detected. Fahrenheit columns are converted.</p>
+    <label for="sample">Sample case</label>
+    <select id="sample"></select>
+    <label for="title">Report title</label>
+    <input id="title" type="text" value="Cold chain evidence" maxlength="120">
+    <div class="grid2">
+      <div>
+        <label for="profile">Storage profile</label>
+        <select id="profile">
+          <option value="vaccine">Vaccine fridge. 2 C to 8 C</option>
+          <option value="frozen">Frozen shipment. minus 25 C to minus 15 C</option>
+          <option value="chilled">Chilled food. 0 C to 5 C</option>
+          <option value="medicine">Room temperature medicine. 15 C to 25 C</option>
+          <option value="custom">Custom range</option>
+        </select>
+      </div>
+      <div>
+        <label for="budget">Stability budget hours</label>
+        <input id="budget" type="number" min="0" step="0.5" value="4">
+      </div>
+      <div>
+        <label for="low">Low limit C</label>
+        <input id="low" type="number" step="0.1" value="2">
+      </div>
+      <div>
+        <label for="high">High limit C</label>
+        <input id="high" type="number" step="0.1" value="8">
+      </div>
+    </div>
+    <label for="file">Logger CSV file</label>
+    <input id="file" type="file" accept=".csv,.txt,text/csv,text/plain">
+    <label for="csv">CSV readings</label>
+    <textarea id="csv" rows="14" spellcheck="false" aria-describedby="csvHelp"></textarea>
+    <p id="csvHelp" class="help">Your file stays on this device. TempTrail does not send readings anywhere. Times without an offset are treated as UTC.</p>
+    <div class="actions">
+      <button id="analyse" class="button primary" type="button">Analyse evidence</button>
+      <button id="downloadMd" class="button" type="button">Download Markdown</button>
+      <button id="downloadJson" class="button" type="button">Download JSON</button>
+    </div>
+    <p id="fingerprint" class="fingerprint" aria-live="polite"></p>
+  </div>
+
+  <div class="panel resultPanel" aria-live="polite">
+    <p class="eyebrow">Evidence result</p>
+    <h2 id="verdict">Ready</h2>
+    <p id="action">Choose a sample or paste readings, then analyse.</p>
+    <div id="metrics" class="metrics"></div>
+    <h3>Temperature trail</h3>
+    <div id="chart" class="chart" role="img" aria-label="Temperature chart with safe range band"></div>
+    <h3>Excursions and gaps</h3>
+    <div id="details" class="details"></div>
+  </div>
+</section>
+
+<section class="method">
+  <h2>How the evidence is measured</h2>
+  <div class="cards">
+    <article><h3>Time weighted</h3><p>Intervals between readings are integrated, so a long excursion weighs more than one brief reading.</p></article>
+    <article><h3>Excursion load</h3><p>Degree minutes combine how far temperature moved outside range with how long it stayed there.</p></article>
+    <article><h3>Unknown gaps stay unknown</h3><p>Long recording gaps are excluded from known time and reported separately. Missing evidence is never treated as safe.</p></article>
+    <article><h3>Mean kinetic temperature</h3><p>A standard thermal exposure summary is shown beside lowest, highest and mean readings.</p></article>
+  </div>
+  <p class="limit"><strong>Honest limit.</strong> TempTrail analyses the file supplied. It cannot prove sensor placement, calibration, product temperature or stock safety. A qualified quality owner makes the release decision.</p>
+</section>
+</main>
+
+<footer>
+  <p>Built by Sherif Olabode. Senior AI Evaluator and Software Engineer in Lagos.</p>
+  <p><a href="https://github.com/Sharif899">GitHub</a> · <a href="https://0xninofi.vercel.app">Portfolio</a> · MIT licensed</p>
+</footer>
+<script src="engine.js"></script>
+<script src="samples.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
