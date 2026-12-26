@@ -1,5 +1,7 @@
 # TempTrail
 
+[![CI](https://github.com/Sharif899/temptrail/actions/workflows/ci.yml/badge.svg)](https://github.com/Sharif899/temptrail/actions/workflows/ci.yml)
+
 Prove the cold chain held.
 
 ![TempTrail premium 3D cover](media/cover.webp)
